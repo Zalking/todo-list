@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aplikasi Catatan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Library Export Excel -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+    <div class="bg-white rounded-xl shadow-lg w-full max-w-5xl p-6">
+      <h1 class="text-2xl font-bold text-center mb-6">📒 Aplikasi Catatan</h1>
+
+      <!-- Form -->
+      <form id="noteForm" class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-6">
+        <input
+          type="text"
+          id="judul"
+          placeholder="Judul Catatan"
+          class="p-2 border rounded-lg focus:ring focus:ring-blue-300"
+          required
+        />
+        <input
+          type="text"
+          id="deskripsi"
+          placeholder="Deskripsi"
+          class="p-2 border rounded-lg focus:ring focus:ring-blue-300"
+          required
+        />
+        <input
+          type="date"
+          id="tanggal"
+          class="p-2 border rounded-lg focus:ring focus:ring-blue-300"
+          required
+        />
+        <button
+          type="submit"
+          class="bg-green-600 hover:bg-green-700 text-white rounded-lg px-4 py-2"
+        >
+          Tambah
+        </button>
+      </form>
+
+      <!-- Toolbar -->
+      <div class="flex flex-col md:flex-row gap-3 mb-6">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari catatan..."
+          class="flex-1 p-2 border rounded-lg focus:ring focus:ring-blue-300"
+        />
+        <button
+          id="sortBtn"
+          class="bg-blue-600 hover:bg-blue-700 text-white rounded-lg px-4 py-2"
+        >
+          Urutkan Tanggal
+        </button>
+        <button
+          id="exportBtn"
+          class="bg-purple-600 hover:bg-purple-700 text-white rounded-lg px-4 py-2"
+        >
+          Export Excel
+        </button>
+      </div>
+
+      <!-- Tabel -->
+      <div class="overflow-x-auto">
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="bg-blue-600 text-white">
+              <th class="p-3 border">Judul</th>
+              <th class="p-3 border">Deskripsi</th>
+              <th class="p-3 border">Tanggal</th>
+              <th class="p-3 border">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="noteTable" class="text-center"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
